@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: https://tile.openstreetmap.org; connect-src https://pvlnvwcpqfklkbxwawmz.supabase.co; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<title>SpotFinder · free spaces</title>
+<meta name="description" content="Free kerbside parking spaces found by SpotFinder phones in the last few minutes.">
+<meta name="theme-color" content="#15803d">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="SpotFinder">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="map" aria-label="Map of free parking spaces"></div>
+
+<section id="card" aria-label="Free spaces">
+  <div class="title"><img src="icons/icon-192.png" alt="" width="22" height="22"><span>SpotFinder</span><span class="muted">free spaces</span></div>
+  <button id="status" class="status" type="button" disabled aria-live="polite">Loading…</button>
+  <div class="row">
+    <div id="chips" class="chips" role="group" aria-label="Time window">
+      <button type="button" data-min="10">10 min</button>
+      <button type="button" data-min="30">30 min</button>
+      <button type="button" data-min="60">1 hour</button>
+    </div>
+    <span id="updated" class="muted small"></span>
+  </div>
+</section>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<noscript><p class="noscript">This map needs JavaScript.</p></noscript>
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
